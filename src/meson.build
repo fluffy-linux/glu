@@ -106,6 +106,7 @@ libglu = library(
   gnu_symbol_visibility : 'hidden',
   dependencies : [dep_gl],
   version : '1.3.1',
+  darwin_versions  : [ '5.0.0', '5.1.0' ],
   install : true,
 )
 
