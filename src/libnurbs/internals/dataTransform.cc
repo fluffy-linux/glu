@@ -147,8 +147,8 @@ directedLine* bin_to_DLineLoops(Bin& bin)
   directedLine *temp;
   bin.markall();
   for(Arc_ptr jarc=bin.firstarc(); jarc; jarc=bin.nextarc()){
+    assert(jarc->check() != 0);
     if(jarc->ismarked()) {
-      assert(jarc->check() != 0);
       Arc_ptr jarchead = jarc;
       do {
 	jarc->clearmark();

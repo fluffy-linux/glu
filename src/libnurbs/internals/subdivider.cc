@@ -657,7 +657,7 @@ source.show("source\n");
 void
 Subdivider::findIrregularS( Bin& bin )
 {
-    assert( bin.firstarc()->check() != 0 );
+    assert( !bin.firstarc() || bin.firstarc()->check() != 0 );
 
     smbrkpts.grow( bin.numarcs() );
 
@@ -721,7 +721,7 @@ Subdivider::findIrregularS( Bin& bin )
 void
 Subdivider::findIrregularT( Bin& bin )
 {
-    assert( bin.firstarc()->check() != 0 );
+    assert( !bin.firstarc() || bin.firstarc()->check() != 0 );
 
     tmbrkpts.grow( bin.numarcs() );
 
@@ -803,8 +803,8 @@ Subdivider::render( Bin& bin )
 #endif
 
     for( Arc_ptr jarc=bin.firstarc(); jarc; jarc=bin.nextarc() ) {
+	assert( jarc->check( ) != 0 );
 	if( jarc->ismarked() ) {
-	    assert( jarc->check( ) != 0 );
 	    Arc_ptr jarchead = jarc;
 	    do {
 		jarc->clearmark();
@@ -825,8 +825,8 @@ Subdivider::outline( Bin& bin )
 {
     bin.markall();
     for( Arc_ptr jarc=bin.firstarc(); jarc; jarc=bin.nextarc() ) {
+	assert( jarc->check( ) != 0 );
 	if( jarc->ismarked() ) {
-	    assert( jarc->check( ) != 0 );
 	    Arc_ptr jarchead = jarc;
 	    do {
 		slicer.outline( jarc );
@@ -906,7 +906,7 @@ Subdivider::tessellate( Bin& bin, REAL rrate, REAL trate, REAL lrate, REAL brate
 		    break;
 	    }
 	    assert( ! jarc->isbezier() );
-    	    assert( jarc->check() != 0 );
+	    assert( jarc->check() != 0 );
 	}
     }
 }
