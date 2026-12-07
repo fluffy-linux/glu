@@ -39,7 +39,12 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <assert.h>
-#include <GL/gl.h> 
+
+#ifdef GLU_USE_APPLEGL
+#include <OpenGL/gl.h>
+#else
+#include <GL/gl.h>
+#endif
 
 #include "primitiveStream.h"
 

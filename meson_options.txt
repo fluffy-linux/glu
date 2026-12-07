@@ -4,7 +4,7 @@
 option(
   'gl_provider',
   type : 'combo',
-  choices : ['glvnd', 'gl'],
-  value : 'glvnd',
+  choices : ['auto', 'gl', 'glvnd', 'applegl'],
+  value : 'auto',
   description : 'Which OpenGL to link with'
 )

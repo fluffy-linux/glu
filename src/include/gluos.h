@@ -2,6 +2,17 @@
 ** gluos.h - operating system dependencies for GLU
 **
 */
+
+#ifdef GLU_USE_APPLEGL
+#undef GLAPI
+#define GLAPI __attribute__((visibility("default"))) extern
+
+#ifndef APIENTRY
+#define APIENTRY
+#endif
+
+#endif
+
 #ifdef __VMS
 #ifdef __cplusplus
 #pragma message disable nocordel

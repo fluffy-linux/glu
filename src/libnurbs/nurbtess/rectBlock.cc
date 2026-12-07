@@ -40,7 +40,12 @@
 #include <stdio.h>
 #include "glimports.h"
 #include "zlassert.h"
+
+#ifdef GLU_USE_APPLEGL
+#include <OpenGL/gl.h>
+#else
 #include <GL/gl.h>
+#endif
 
 #include "rectBlock.h"
 

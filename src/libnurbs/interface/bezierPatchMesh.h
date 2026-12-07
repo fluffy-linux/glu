@@ -33,7 +33,12 @@
 #ifndef _BEZIERPATCHMESH_H
 #define _BEZIERPATCHMESH_H
 
+#ifdef GLU_USE_APPLEGL
+#include <OpenGL/gl.h>
+#else
 #include <GL/gl.h>
+#endif
+
 #include "bezierPatch.h"
 
 typedef struct bezierPatchMesh{

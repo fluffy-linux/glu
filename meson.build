@@ -15,10 +15,26 @@ if get_option('debug')
 endif
 
 gl_provider = get_option('gl_provider')
+
+if gl_provider == 'auto'
+  gl_provider = host_machine.system() == 'darwin' ? 'applegl' : 'glvnd'
+endif
+
 if gl_provider == 'glvnd'
   gl_provider = 'opengl'
 endif
-dep_gl = dependency(gl_provider)
+
+provider_args = []
+if gl_provider == 'applegl'
+  provider_args += '-DGLU_USE_APPLEGL'
+  dep_gl = dependency('appleframeworks', modules : ['OpenGL'])
+elif gl_provider == 'gl'
+  dep_gl = dependency('gl', method : 'pkg-config')
+else
+  dep_gl = dependency(gl_provider)
+endif
+
+add_project_arguments(provider_args, language : ['c', 'cpp'])
 
 inc_include = include_directories('include')
 
@@ -29,10 +45,16 @@ install_headers(
   subdir : 'GL',
 )
 
+deps = []
+if dep_gl.type_name() == 'pkgconfig'
+  deps += dep_gl
+endif
+
 pkgconf = import('pkgconfig')
 pkgconf.generate(
   libglu,
   name : 'glu',
   description : 'Mesa OpenGL Utility Library',
-  requires: dep_gl
+  requires : deps,
+  extra_cflags : provider_args
 )

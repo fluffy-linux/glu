@@ -59,7 +59,11 @@
 /*USE_OPTTT is initiated in trimvertex.h*/
 
 #ifdef USE_OPTTT
-	#include <GL/gl.h>
+#ifdef GLU_USE_APPLEGL
+#include <OpenGL/gl.h>
+#else
+#include <GL/gl.h>
+#endif
 #endif
 
 //#define USE_READ_FLAG //whether to use new or old tesselator

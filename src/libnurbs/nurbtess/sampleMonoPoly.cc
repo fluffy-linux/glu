@@ -47,7 +47,11 @@
 #define min(a,b) ((a>b)? b:a)
 #endif
 
+#ifdef GLU_USE_APPLEGL
+#include <OpenGL/gl.h>
+#else
 #include <GL/gl.h>
+#endif
 
 #include "glimports.h"
 #include "zlassert.h"
